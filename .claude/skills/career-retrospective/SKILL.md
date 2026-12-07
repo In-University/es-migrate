@@ -64,7 +64,7 @@ Each step has a goal, routes in the playbook (section numbers), and an exit chec
 
 ### 7. Write the single final report: `W/career-summary.md`
 
-**Goal:** create one detailed, readable Markdown report using `references/summary-template.md` and `references/cv-highlights.md`. Lead with context, then document each project/work area and the concrete tasks performed, followed by project-wide metrics and evidence limitations. Cover all useful evidence-backed dimensions: code/LOC, project and data scale, distinctive engineering work, decisions and trade-offs, delivery and operations, testing and reliability, security, integrations, collaboration and leadership, documentation, constraints, learning/progression and confirmed impact. Put the concise highlights/CV summary in the final section of the file. Do not create a second final report or a separate JSON deliverable.
+**Goal:** create one readable, evidence-backed Markdown report using `references/summary-template.md` and `references/cv-highlights.md`. Lead with context, then summarize each project/work area through its problem, the user's contribution, scale, outcomes, and evidence. Include useful dimensions such as code/LOC, project and data scale, delivery, reliability, security, collaboration, and documentation where they strengthen the work summary. Describe work at a professional task/outcome level. Include implementation mechanics only when they explain a meaningful design choice, scale constraint, or verified result; omit low-level details such as variable names, code-line walkthroughs, and routine implementation steps. Put concise highlights/CV summary in the final section. Do not create a second final report or a separate JSON deliverable.
 
 Read underlying raw JSON and source evidence when writing the report. `digest.md` is a convenience view and may truncate rankings or lists; do not omit records just because they are beyond a digest display limit. Every factual claim and metric must be supported, with provenance visible in the text or scale tables. Preserve units, time windows, denominator/population, and whether each figure is personal contribution, team output, current project size, or a design/test example. Keep internal names and URLs in `raw/`; use generic labels in the final report unless the user asks otherwise.
 
@@ -85,7 +85,7 @@ Tell the user: where the single Markdown report is; what was excluded (bulk impo
 3. Read-only on company systems. No write calls; after a 401/403 do not try other credentials; tokens never go on a command line, into chat or into output.
 4. The user confirms identity (step 2) and sees the bulk/imported list (step 3) before anything is written.
 5. `design` and `example` figures are never presented as production results.
-6. The report is detailed, not merely a short executive summary: include the concrete tasks and deliverables supported by evidence, their metrics and distinctive aspects. Keep unknowns, conflicts, estimates, and user-confirmation needs explicit.
+6. The report summarizes concrete tasks and deliverables through their purpose, contribution, scale, outcomes, and evidence. Keep meaningful work areas distinct, but avoid implementation-level detail unless it explains a significant decision or result. Keep unknowns, conflicts, estimates, and user-confirmation needs explicit.
 7. The final section of the report is the highlights summary; do not put data notes or other sections after it.
 
 ## Common mistakes

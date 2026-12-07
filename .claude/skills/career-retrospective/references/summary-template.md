@@ -5,7 +5,8 @@ This is the **only final handoff file**. Make it a detailed evidence-based recor
 ## Writing rules
 
 - Write all report prose in English, including detailed task descriptions and the final CV highlights. Translate or paraphrase non-English source material; keep public technology names unchanged.
-- Preserve the actual work detail: list distinct tasks, decisions, deliverables and technical contributions. Do not compress everything into generic responsibilities or CV bullets.
+- Summarize the work at a professional task/outcome level: explain the problem, the user's contribution, scale, outcomes, and supporting evidence. Keep meaningful tasks and deliverables distinct without turning the report into a code walkthrough.
+- Include implementation mechanics only when they explain a meaningful design choice, scale constraint, or verified result. Omit low-level details such as variable names, line-by-line logic, and routine implementation steps.
 - Group related tasks into meaningful work areas/projects, but keep separate deliverables and contributions visible inside each group.
 - Generalize employer, client, repository, ticket and page names. Keep public technology names. Never include URLs, hostnames, tokens or secrets.
 - Every number must be traceable to a measurement or user confirmation. Mark estimates, design targets, examples and test-only figures clearly. Keep personal contribution, team output and current system/project size separate.
@@ -31,7 +32,7 @@ This is the **only final handoff file**. Make it a detailed evidence-based recor
 - **Context / problem:** What system or need existed, and why this work mattered.
 - **Objective:** Intended capability or change; distinguish stated goals from achieved outcomes.
 - **My role and ownership:** Specific responsibilities, ownership boundary and contribution share when measurable.
-- **Work performed:** A detailed list of distinct tasks. For each task, say what was changed/built/investigated, the user's contribution, relevant method/technology, and evidence basis. Keep separate tasks separate.
+- **Work performed:** Summarize the distinct tasks and deliverables, the user's contribution, and their purpose or result. Mention relevant methods/technologies where they help explain the work; avoid code-level mechanics unless they clarify a significant decision or outcome.
 - **Deliverables:** Tools, services, migrations, pipelines, tests, runbooks, designs, operational procedures, or other concrete artifacts.
 - **Distinctive work / decisions:** Notable technical choices, constraints, trade-offs, edge cases, and what made the work non-trivial.
 - **Scale card:** Include every applicable dimension from `scale-dimensions.md`; distinguish personal contribution, work-area footprint, and whole-system size. Each row has a value and provenance.
@@ -87,4 +88,4 @@ For each item, state the missing metric/fact, where the user can find it, and wh
 Place this last. Give a concise overall positioning statement, 2 headline lines, 5-8 strongest CV bullets in English, and a technology line. Add a paste-ready Work Experience entry only if useful. Every highlight must be supported in the detailed sections above; no new facts or numbers here.
 ```
 
-The project/work area section is the core of the report. Add as much evidence-backed detail as the sources contain; do not let the short final highlights section dictate how much detail to retain.
+The project/work area section is the core of the report. Retain evidence-backed detail about the work, scale, and outcomes, while keeping the account at a useful career-summary level. Do not add low-level implementation detail solely because it is available in source files.
