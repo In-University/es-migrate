@@ -1,13 +1,13 @@
 ---
 name: career-retrospective
-description: Use when the user is leaving a job or updating their CV and wants an inventory of everything they did across git repos, Jira, Confluence and project folders, ending in one high-level summary file with a CV-highlights section. Triggers - "nghỉ việc", "viết CV", "tổng hợp những gì đã làm", "scan git/Jira/Confluence", quitting, resignation, performance review evidence, brag document, project scale for resume.
+description: Use when the user is leaving a job or updating their CV and wants a detailed inventory of their work across git repos, Jira, Confluence and project folders, delivered as one detailed Markdown report ending with concise CV highlights. Triggers - "nghỉ việc", "viết CV", "tổng hợp những gì đã làm", "scan git/Jira/Confluence", quitting, resignation, performance review evidence, brag document, project scale for resume.
 ---
 
 # Career Retrospective
 
 ## Overview
 
-Reconstruct what **one person** did and **how big it was** from git history, project folders, Jira and Confluence, then write **one high-level summary file** with a CV-highlights section.
+Reconstruct what **one person** did, the detailed work they performed, and its scale from git history, project folders, Jira and Confluence, then deliver **one detailed Markdown file** ending with a concise highlights summary.
 
 **You are the investigator.** Pick the route that fits what you find (`references/playbook.md`); the scripts in `scripts/` are optional accelerators (`references/tools.md`). Every fact can be obtained with plain `git`, `grep`, `jq`, `gh`, `curl` and by reading files; when a script fails or does not fit, do it by hand and continue. Loop back to any step when new evidence changes the picture.
 
@@ -16,9 +16,9 @@ Reconstruct what **one person** did and **how big it was** from git history, pro
 | Tier | Where | Content | Audience |
 |---|---|---|---|
 | **Raw** | `W/raw/` | commit subjects, repo/ticket/page names, URLs, script output | you, to *understand* the work |
-| **Summary** | `W/career-summary.md` | work areas with scale cards, tech, CV bullets, at a high level | the user, who reviews and edits it |
+| **Final handoff** | `W/career-summary.md` | detailed project/work inventory, tasks, scale metrics, distinctive work, evidence limits, and highlights at the end | the user |
 
-Raw is for reading, not quoting: the summary describes the *shape* of the work and leaves out internal names, ticket keys, URLs and hostnames.
+Raw is working material, not a second deliverable. The final Markdown should retain detailed, evidence-backed descriptions of the user's work while generalizing internal names and leaving out ticket keys, URLs and hostnames.
 
 `W` = output folder: `<repo>/career-output/` in a project install, else `~/career-retrospective/<YYYY-MM-DD>/`. Raw holds internal details, so when `W` is inside a git repo add it to `.git/info/exclude` (local, touches no tracked file).
 
@@ -28,7 +28,7 @@ Each step has a goal, routes in the playbook (section numbers), and an exit chec
 
 ### 1. Frame
 
-**Goal:** know what exists and what the user wants. Ask once (AskUserQuestion, at most 2 questions): which folders hold work code (several allowed), and which sources are reachable (Jira/Confluence tokens, git host for PRs). The time window is the **last 15 months** (this user's tenure) unless they say otherwise; defaults (summary in Vietnamese, CV bullets in English) are mentioned at the end, not asked. Create `W/raw`.
+**Goal:** know what exists and what the user wants. Ask once (AskUserQuestion, at most 2 questions): which folders hold work code (several allowed), and which sources are reachable (Jira/Confluence tokens, git host for PRs). The time window is the **last 15 months** (this user's tenure) unless they say otherwise. Write the complete Markdown report in English, including the final CV highlights. Create `W/raw` for working evidence.
 **Routes:** playbook 1 (what can I reach?), 3 (window and terrain).
 **Exit:** you know which repos/folders/sources you will use and which are unreachable.
 
@@ -46,7 +46,7 @@ Each step has a goal, routes in the playbook (section numbers), and an exit chec
 
 ### 4. Form work areas
 
-**Goal:** 3-9 areas, each something a CV bullet could be about. Write each as a set of path globs (plus Jira epics / doc spaces if available).
+**Goal:** identify all meaningful work areas and projects, then group them into 3-9 report sections where useful. Keep a detailed list of distinct tasks and deliverables inside each area; do not collapse separate work just to fit a CV bullet. Write areas as path globs (plus Jira epics / doc spaces if available).
 **Routes:** playbook 5. Accelerator: `area_scale.py` (needs the globs in `raw/areas.json`).
 **Exit:** little or no meaningful work left unassigned.
 
@@ -62,14 +62,17 @@ Each step has a goal, routes in the playbook (section numbers), and an exit chec
 **Routes:** playbook 9 (plausibility checks), 10 (when to ask). Recompute any suspicious number by a second route.
 **Exit:** every number in your notes passes a check or is flagged; Open questions are specific (metric, where to find it, which bullet it upgrades).
 
-### 7. Write `W/career-summary.md`
+### 7. Write the single final report: `W/career-summary.md`
 
-**Goal:** high-level, scannable, honest. Follow `references/summary-template.md` (sections, Scale card layout, style) and `references/cv-highlights.md` (bullet formula, credible numbers, evidence-to-bullet ideas). CV bullets include numbers where evidenced, **including lines of code** as scale context, never as the headline.
-**Exit:** every number traces to a measurement or to the user; internal names are generalized; provenance is visible in the wording.
+**Goal:** create one detailed, readable Markdown report using `references/summary-template.md` and `references/cv-highlights.md`. Lead with context, then document each project/work area and the concrete tasks performed, followed by project-wide metrics and evidence limitations. Cover all useful evidence-backed dimensions: code/LOC, project and data scale, distinctive engineering work, decisions and trade-offs, delivery and operations, testing and reliability, security, integrations, collaboration and leadership, documentation, constraints, learning/progression and confirmed impact. Put the concise highlights/CV summary in the final section of the file. Do not create a second final report or a separate JSON deliverable.
+
+Read underlying raw JSON and source evidence when writing the report. `digest.md` is a convenience view and may truncate rankings or lists; do not omit records just because they are beyond a digest display limit. Every factual claim and metric must be supported, with provenance visible in the text or scale tables. Preserve units, time windows, denominator/population, and whether each figure is personal contribution, team output, current project size, or a design/test example. Keep internal names and URLs in `raw/`; use generic labels in the final report unless the user asks otherwise.
+
+**Exit:** exactly one final handoff file exists at `W/career-summary.md`; it contains the detailed work inventory and metrics before the final highlights section; every number traces to evidence or the user; no useful evidence-backed work is lost due to digest truncation.
 
 ### 8. Hand off
 
-Tell the user: where the summary is; what was excluded (bulk imports, unreachable sources); the Open questions only they can answer; that `raw/` holds internal details and is theirs to keep or delete. Everything stays local: no Artifact, no upload.
+Tell the user: where the single Markdown report is; what was excluded (bulk imports, unreachable sources); the Open questions only they can answer; and that `raw/` contains local working evidence they can keep or delete. Everything stays local: no Artifact, no upload.
 
 ## Accelerators (optional)
 
@@ -77,11 +80,13 @@ Tell the user: where the summary is; what was excluded (bulk imports, unreachabl
 
 ## Hard rules
 
-1. Every number in the summary traces to a measurement or to something the user said. Nothing invented; an estimate carries an explicit "(estimate)".
-2. High level: describe work by what it is ("internal data-migration platform"), not by repo, client, ticket or page names; no URLs or hostnames. Round numbers (`~20k`, `300+`).
+1. Every number in the report traces to a measurement or to something the user said. Nothing invented; an estimate carries an explicit "(estimate)".
+2. Describe work by its nature ("internal data-migration platform"), not by repo, client, ticket or page names; no URLs or hostnames. Preserve useful technical detail and round numbers where appropriate (`~20k`, `300+`).
 3. Read-only on company systems. No write calls; after a 401/403 do not try other credentials; tokens never go on a command line, into chat or into output.
 4. The user confirms identity (step 2) and sees the bulk/imported list (step 3) before anything is written.
 5. `design` and `example` figures are never presented as production results.
+6. The report is detailed, not merely a short executive summary: include the concrete tasks and deliverables supported by evidence, their metrics and distinctive aspects. Keep unknowns, conflicts, estimates, and user-confirmation needs explicit.
+7. The final section of the report is the highlights summary; do not put data notes or other sections after it.
 
 ## Common mistakes
 

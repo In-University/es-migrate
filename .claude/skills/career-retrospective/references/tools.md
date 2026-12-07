@@ -14,6 +14,8 @@ Nothing here is required. Each script automates a route from `playbook.md`; use 
 | `scan_atlassian.py` | paginated Jira (assigned/reported/worklog) and Confluence (created/contributed) pulls with DC and Cloud differences handled; raw JSON out | the user can export or paste numbers; or only a handful of tickets matter |
 | `digest.py` | one Markdown digest of the JSON the scripts wrote | you did not run the scripts |
 
+`digest.md` is an internal working aid under `W/raw/`, not a handoff. The one final deliverable is `W/career-summary.md`; use the raw JSON and source evidence to ensure the report includes details omitted from digest tables.
+
 ## Typical use (adapt freely)
 
 ```bash

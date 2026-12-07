@@ -1,69 +1,90 @@
-# Summary template - `W/career-summary.md`
+# Single report template - `W/career-summary.md`
 
-High level. A reader who has never seen the company should understand the **shape** of the work. The user reads and rewrites the file afterwards, so write clear drafts, not polished prose.
+This is the **only final handoff file**. Make it a detailed evidence-based record first and a concise career summary second. Put the highlights/CV summary in the final section; nothing follows it. Keep script output and source-level details in `W/raw/` as working material, not as additional deliverables.
 
-## Style
+## Writing rules
 
-- **Describe by what it is.** "Internal data-migration platform for a search cluster", "CI/CD pipelines for a microservice estate". Leave out repo, client, product, ticket, page and host names, URLs and people.
-- **Public tech names are welcome** (Terraform, Kubernetes, Elasticsearch, Jenkins, Go, PostgreSQL).
-- **Round numbers.** `~20k` lines, `300+` commits, `40+` pages. Source every number from `digest.md` or the user.
-- **Business impact the data cannot show is a question in section 8**, not a claim.
-- **Paraphrase raw material** (commit subjects, issue titles, page titles) to the concept.
+- Write all report prose in English, including detailed task descriptions and the final CV highlights. Translate or paraphrase non-English source material; keep public technology names unchanged.
+- Preserve the actual work detail: list distinct tasks, decisions, deliverables and technical contributions. Do not compress everything into generic responsibilities or CV bullets.
+- Group related tasks into meaningful work areas/projects, but keep separate deliverables and contributions visible inside each group.
+- Generalize employer, client, repository, ticket and page names. Keep public technology names. Never include URLs, hostnames, tokens or secrets.
+- Every number must be traceable to a measurement or user confirmation. Mark estimates, design targets, examples and test-only figures clearly. Keep personal contribution, team output and current system/project size separate.
+- Include evidence/source basis beside metrics and important claims. Do not copy raw commit subjects, issue titles or document titles; paraphrase them.
+- Use all relevant evidence from the raw source files; `digest.md` may truncate tables and rankings.
+- If a dimension has no evidence, omit it or state that it was not collected. Put questions only the user can answer in Open questions.
 
-## Sections
+## Report structure
 
 ```markdown
-# Career summary - <role/area> (<period, e.g. 2025-08 → 2026-11, 15 months>)
+# Career retrospective - <role/domain> (<period>)
 
 ## 1. Snapshot
-3-5 lines: domain, kind of systems, the user's scope (individual contributor / owner / lead), team size band, period.
+- **Role / scope:** ...
+- **Domain and systems:** ...
+- **Period:** ...
+- **Ownership:** ...
+- **Team context:** ...
 
-## 2. Work areas
-One block per area (3-9 areas), most significant first:
-### A. <generic name>
-- **What / Why**: ...           - **Tech**: ...        - **Role**: owner / main author (~X% of the area) / contributor
-- **Scale card** (every row carries a provenance tag, see scale-dimensions.md; drop rows with nothing to say, keep rows marked ask):
+## 2. Project and work-area inventory
 
-  | Dimension | Value | Basis |
+### 2.1 <Generic project or work-area name>
+- **Context / problem:** What system or need existed, and why this work mattered.
+- **Objective:** Intended capability or change; distinguish stated goals from achieved outcomes.
+- **My role and ownership:** Specific responsibilities, ownership boundary and contribution share when measurable.
+- **Work performed:** A detailed list of distinct tasks. For each task, say what was changed/built/investigated, the user's contribution, relevant method/technology, and evidence basis. Keep separate tasks separate.
+- **Deliverables:** Tools, services, migrations, pipelines, tests, runbooks, designs, operational procedures, or other concrete artifacts.
+- **Distinctive work / decisions:** Notable technical choices, constraints, trade-offs, edge cases, and what made the work non-trivial.
+- **Scale card:** Include every applicable dimension from `scale-dimensions.md`; distinguish personal contribution, work-area footprint, and whole-system size. Each row has a value and provenance.
+
+  | Dimension | Value | Scope / basis |
   |---|---|---|
-  | Code | ~4.5k lines added (Shell/Python), ~3k now, 13 files, 13 commits over 3 months | measured |
-  | Data volume | 8M-document benchmark index; example delta ~400k docs | design / example |
-  | Data shape | ~50 fields incl. nested objects, 3 shards | measured |
-  | Workload | ... | run-log |
-  | Infrastructure | ... | measured |
-  | Delivery / Quality / Integration / Docs / Security / Reliability | ... | ... |
-- **Outcome**: only what is evidenced or user-confirmed; otherwise "see Open questions"
+  | Code and files | ... | measured; user's contribution |
+  | Project/system size | ... | measured / design / run-log; whole system |
+  | Data and workload | ... | unit, time window, dataset/run context |
+  | Infrastructure and delivery | ... | measured / config |
+  | Quality and reliability | ... | tests, checks, safeguards, run results |
+  | Integration and security | ... | systems, APIs, versions, controls |
+  | Process and documentation | ... | tickets, reviews, docs, runbooks |
 
-## 3. Skills and technologies
-Grouped: languages (by lines added), infrastructure/IaC, data/search, CI/CD, observability, testing.
+- **Quality, reliability and safety:** Tests, validation, rollback, idempotency, recovery, monitoring or operational safeguards actually implemented.
+- **Collaboration:** Teams/stakeholders, reviews, mentoring, coordination or on-call work when evidenced.
+- **Outcomes:** Verified technical or business result. If business impact is not available, say so and add a specific Open question.
+- **Evidence notes:** Source categories and any scope/attribution caveats, without internal identifiers.
 
-## 4. Scale metrics (whole period, plus one comparison table: rows = work areas, columns = commits, lines added, lines now, data volume, infra size)
-| Metric | Value | Basis |
+Repeat for every meaningful area. Add task-level detail even when several tasks roll up to one CV highlight.
+
+## 3. Cross-project metrics
+| Metric | Value | Scope / basis |
 |---|---|---|
-Commits · active months · repos contributed to · code lines added (excluding generated/bulk imports) ·
-share of current codebase still authored by me · tickets resolved · story points · docs/runbooks written ·
-test-to-code ratio · environments/pipelines/clusters operated · PRs/MRs merged and reviewed (if collected)
+| Code/test/config/docs lines added | ... | personal contribution; bulk/generated exclusions |
+| Current codebase/project size | ... | current snapshot; not personal contribution |
+| Commits, active months, repositories | ... | identity and time window |
+| Projects, services, versions, environments | ... | define what was counted |
+| Tickets, story points, PRs/reviews | ... | source and attribution |
+| Tests, checks, coverage, operational metrics | ... | source and run context |
+| Documentation and knowledge sharing | ... | pages/files/words, if collected |
+
+## 4. Technology and demonstrated skills
+Group by language, platform/infrastructure, data/search, delivery, quality/operations, security and collaboration. Tie each skill to the work area and concrete use; do not assign proficiency levels without evidence.
 
 ## 5. Ownership and collaboration
-Share of commits vs team, reviews done, documentation habits, cross-team work, on-call, mentoring, as far as evidenced.
+Summarize independently evidenced ownership, review, mentoring, cross-team work, planning, support and operational responsibility. Distinguish individual work from team delivery.
 
 ## 6. Timeline
-By quarter (a 15-month window is ~5 quarters), 1-2 lines each: the focus and the main kind of delivery.
+By month or quarter: focus, tasks/deliveries, transitions and milestones. Use the granularity supported by source dates.
 
-## 7. CV highlights
-(see cv-highlights.md) - 2 headline lines, 5-8 bullets in English, one skills line, then:
+## 7. Open questions
+For each item, state the missing metric/fact, where the user can find it, and which outcome or highlight it could strengthen.
 
-### 7.1 Work Experience entry (paste-ready)
-A small block written exactly as an entry under "Work Experience" in a real CV (format and rules in cv-highlights.md): title line, one scope sentence, 4-6 bullets picked from the pool above, one tech line. Placeholders `<Company>`, `<Job title>`, `<City>` stay in angle brackets for the user to fill; dates come from the scan window.
+## 8. Data notes and limitations
+- Sources inspected and time window
+- Sources not available or not collected
+- Bulk imports/generated/vendor content excluded from metrics
+- Identity/attribution and partial-history caveats
+- Conflicting numbers and how they were handled
 
-## 8. Open questions (only the user can answer)
-Numbered; each names the metric, where to find it, and which bullet it would upgrade
-("Downtime during the cutover: ~? minutes, from the change ticket/post-mortem → upgrades bullet 2").
-
-## 9. Data notes
-- Excluded from line totals: N bulk commits (imports/archives/reformat)
-- Not collected: <sources that failed or were skipped>
-- Identity used: <how many git identities, which sources>
+## 9. Highlights summary
+Place this last. Give a concise overall positioning statement, 2 headline lines, 5-8 strongest CV bullets in English, and a technology line. Add a paste-ready Work Experience entry only if useful. Every highlight must be supported in the detailed sections above; no new facts or numbers here.
 ```
 
-Language: the body in Vietnamese; section 7 bullets in English unless the user said otherwise.
+The project/work area section is the core of the report. Add as much evidence-backed detail as the sources contain; do not let the short final highlights section dictate how much detail to retain.

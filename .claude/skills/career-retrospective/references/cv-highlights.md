@@ -10,9 +10,9 @@
 - Each bullet needs at least one number from the digest or the user. No number available → prefer a concrete capability over adjectives ("zero-downtime", "automated" only when evidenced).
 - **Lines of code**: allowed as scale context ("~20k lines of Terraform/Shell"), never the headline, always the net of bulk/generated commits (the digest already excludes them). Pair with a capability. Prefer "main author of ~60% of a ~30k-line codebase" (blame share) over "wrote 100k lines".
 
-## Work Experience entry (the paste-ready block, section 7.1 of the summary)
+## Work Experience entry (optional paste-ready block in the final Highlights section)
 
-The pool of highlights is long; a CV entry is short. Distil it into the block a recruiter actually reads under **Work Experience**, in English unless the user says otherwise:
+The detailed report records the full inventory of work first. The final Highlights section is concise: distil the strongest evidence-backed points into the block a recruiter actually reads under **Work Experience**, in English unless the user says otherwise:
 
 ```
 <Job title> | <Company> | <City, Country>                                  <Mon YYYY> - <Mon YYYY>
@@ -79,6 +79,6 @@ Tech: Elasticsearch 6-9, Terraform, GCP (GKE, Compute, Cloud SQL), Kubernetes/He
 Downtime or maintenance window; data volume (documents, GB/TB); throughput/latency before and after; cost saved; users/customers affected; incident count reduced; time saved per run; SLA/SLO; deadline met.
 For each, say where it usually lives: change ticket, post-mortem, dashboard, release notes, performance review.
 
-## Keeping it high level
+## Keeping the CV highlights concise
 
-Replace client and product names with category + scale ("a financial-services client", "a ~10M-document index"); keep technology and method. Specifics belong in interviews, not on the page.
+In the final CV highlights, replace client and product names with category + scale ("a financial-services client", "a ~10M-document index"); keep technology and method. The detailed report above the highlights should still preserve relevant technical specifics, generalized to protect internal names.
